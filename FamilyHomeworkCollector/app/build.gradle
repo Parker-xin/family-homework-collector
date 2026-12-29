@@ -1,0 +1,15 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.example.familyhomework'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.familyhomework'
+        minSdk 23
+        targetSdk 32
+        versionCode 1
+        versionName '0.1.0'
+    }
+}
