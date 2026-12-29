@@ -54,10 +54,18 @@ public class MainActivity extends Activity {
         content.addView(clear);
 
         boolean enabled = false;
-        try {
-            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            enabled = nm.getEnabledListenerPackages().contains(getPackageName());
-        } catch (Exception ignored) {}
+try {
+    String listeners = Settings.Secure.getString(
+        getContentResolver(),
+        "enabled_notification_listeners"
+    );
+    String component = new android.content.ComponentName(
+        this,
+        DingTalkNotificationListener.class
+    ).flattenToString();
+
+    enabled = listeners != null && listeners.contains(component);
+} catch (Exception ignored) {}
         addText(enabled ? "状态：已获得通知访问授权" : "状态：尚未获得通知访问授权", 16, true);
         addText("下面只显示钉钉通知。请先授权，再让班级群发送一条测试消息。", 14, false);
 
